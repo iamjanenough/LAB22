@@ -71,6 +71,82 @@ int main(){
 	cout << (0 == ComplexNumber()) << "\n";
 }
 
+ComplexNumber ComplexNumber::operator*(const ComplexNumber &c){
+	return ComplexNumber(real*c.real - imag*c.imag,
+	                     real*c.imag + imag*c.real);
+}
+
+ComplexNumber ComplexNumber::operator/(const ComplexNumber &c){
+	double denom = c.real*c.real + c.imag*c.imag;
+	return ComplexNumber((real*c.real + imag*c.imag)/denom,
+	                     (imag*c.real - real*c.imag)/denom);
+}
+
+bool ComplexNumber::operator==(const ComplexNumber &c){
+	return real==c.real && imag==c.imag;
+}
+
+double ComplexNumber::abs(){
+	return sqrt(real*real + imag*imag);
+}
+
+double ComplexNumber::angle(){
+	return atan2(imag,real)*180.0/M_PI;
+}
+
+// ----- Complex กับ double -----
+ComplexNumber operator+(ComplexNumber c,double d){
+	return ComplexNumber(c.real+d,c.imag);
+}
+ComplexNumber operator-(ComplexNumber c,double d){
+	return ComplexNumber(c.real-d,c.imag);
+}
+ComplexNumber operator*(ComplexNumber c,double d){
+	return ComplexNumber(c.real*d,c.imag*d);
+}
+ComplexNumber operator/(ComplexNumber c,double d){
+	return ComplexNumber(c.real/d,c.imag/d);
+}
+bool operator==(ComplexNumber c,double d){
+	return c.real==d && c.imag==0;
+}
+
+// ----- double กับ Complex -----
+ComplexNumber operator+(double d,ComplexNumber c){
+	return ComplexNumber(d+c.real,c.imag);
+}
+ComplexNumber operator-(double d,ComplexNumber c){
+	return ComplexNumber(d-c.real,-c.imag);
+}
+ComplexNumber operator*(double d,ComplexNumber c){
+	return ComplexNumber(d*c.real,d*c.imag);
+}
+ComplexNumber operator/(double d,ComplexNumber c){
+	double denom = c.real*c.real + c.imag*c.imag;
+	return ComplexNumber(d*c.real/denom,-d*c.imag/denom);
+}
+bool operator==(double d,ComplexNumber c){
+	return c==d;
+}
+
+// ----- cout << -----
+ostream& operator<<(ostream& os,ComplexNumber c){
+	if(c.real==0 && c.imag==0){
+		os<<0;
+	}
+	else if(c.imag==0){
+		os<<c.real;
+	}
+	else if(c.real==0){
+		os<<c.imag<<"i";
+	}
+	else{
+		os<<c.real;
+		if(c.imag>0) os<<"+";
+		os<<c.imag<<"i";
+	}
+	return os;
+}
 
 
 
